@@ -1,212 +1,217 @@
-# 🎯 RAG Case Study - Apple Organizational Model
+# RAG Basic - Custom Implementation
 
-A comprehensive **Retrieval-Augmented Generation (RAG)** system with multi-model LLM support for analyzing Apple's organizational structure.
+> A clean, minimal Retrieval-Augmented Generation system built from scratch to understand RAG fundamentals.
 
-## ✨ Features
+[![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![Streamlit](https://img.shields.io/badge/streamlit-1.28+-red.svg)](https://streamlit.io/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-- **Multi-Model Support**: Claude, Google Gemini, OpenAI GPT
-- **High Accuracy**: 77.9% retrieval accuracy on 249 auto-generated questions
-- **Quality Evaluation**: 4-metric framework on 15 expert-curated queries
-- **Interactive Dashboard**: Real-time chatbot interface
-- **Production Ready**: Secure API key management, comprehensive logging
+## Overview
 
-## 🚀 Quick Start
+Built a custom RAG system **from scratch** without using frameworks like LangChain. This implementation focuses on understanding core RAG mechanics:
 
-### Prerequisites
-- Python 3.11+
-- Conda or venv
-- API keys (Claude, Gemini, or OpenAI)
+- Custom document chunking pipeline
+- Embedding generation and storage
+- In-memory vector search
+- Multi-LLM integration (Claude, Gemini, GPT-4)
 
-### Installation
+**Why build from scratch?** To gain deep understanding of RAG fundamentals before using production frameworks. This makes it perfect for learning, experimentation, and as a base for custom implementations.
+
+## Quick Start
+
 ```bash
-git clone https://github.com/sushiva/rag-case-study.git
-cd rag-case-study
+# Clone repository
+git clone https://github.com/sushiva/rag-basic.git
+cd rag-basic
 
+# Install dependencies
 pip install -r requirements.txt
-```
 
-### Usage
-```bash
+# Run application
 streamlit run app.py
 ```
 
 Then:
-1. Select your preferred LLM provider
-2. Enter your API key from that provider
-3. Ask questions about Apple's organizational model!
+1. Select LLM provider (Claude/Gemini/OpenAI)
+2. Enter API key
+3. Ask questions about Apple's organizational structure
 
-## 📊 Performance Metrics
+## Architecture
+
+```
+User Query
+    ↓
+Query Embedding (sentence-transformers)
+    ↓
+Cosine Similarity Search (in-memory)
+    ↓
+Top-3 Relevant Chunks
+    ↓
+Multi-LLM Generation (Claude/Gemini/GPT-4)
+    ↓
+Context-Grounded Answer
+```
+
+### Key Design Decisions
+
+**In-Memory Storage**
+- Perfect for small datasets (~50 chunks)
+- Fast retrieval (<100ms)
+- No external dependencies
+- Easy to understand
+
+**Custom Implementation**
+- Full control over every step
+- Transparent retrieval process
+- Educational value
+- Great foundation for experimentation
+
+**Multi-LLM Support**
+- Compare responses across providers
+- No framework lock-in
+- Consistent interface
+
+## Results
+
+Evaluated on 249 auto-generated questions:
 
 | Metric | Score |
 |--------|-------|
 | Retrieval Accuracy | 77.9% |
 | Semantic Similarity | 0.787 |
 | Overall Quality | 0.647/1.0 |
-| Questions Tested | 264 |
-| Complexity Levels | Basic, Intermediate, Advanced |
 
-## 🎯 Supported Models
+*For detailed evaluation framework and metrics, see: [rag-evaluated](https://github.com/sushiva/rag-evaluated)*
 
-### Claude (Anthropic)
-- claude-3-5-sonnet-20241022
-- claude-3-5-haiku-20241022
-- claude-3-opus-20250219
+## Project Structure
 
-### Google Gemini
-- gemini-2.0-flash
-- gemini-1.5-pro
-- gemini-2.5-flash
-
-### OpenAI
-- gpt-4-turbo
-- gpt-4o
-- gpt-4o-mini
-- gpt-3.5-turbo
-
-## 📁 Project Structure
 ```
-rag-case-study/
-├── app.py                          # Main Streamlit app
-├── main.py                         # RAG pipeline
-├── evaluator_4metrics.py           # Quality evaluation
+rag-basic/
+├── app.py                          # Streamlit interface
 ├── src/
-│   ├── rag_system.py              # Core RAG system
-│   ├── rag_system_multimodel.py   # Multi-model support
-│   └── question_generator.py      # Auto-generation
-├── results/
-│   ├── auto_evaluation.json       # 249 questions results
-│   └── golden_dataset_4metric_evaluation.json
+│   ├── rag_system.py              # Core RAG logic
+│   └── rag_system_multimodel.py   # Multi-LLM support
 ├── data/
-│   ├── chunks.json
-│   └── embeddings.pkl
-└── requirements.txt
+│   ├── chunks.json                # Document chunks (50)
+│   └── embeddings.pkl             # Pre-computed embeddings
+├── requirements.txt
+└── README.md
 ```
 
-## 🏗️ System Architecture
+## Technical Details
 
-1. **Document Processing**
-   - PDF loading and chunking (500 tokens, 50-token overlap)
-   - ~50 document chunks from Apple case study
+**Document Processing**
+- Source: Apple organizational case study (HBR)
+- Chunking: 500 tokens with 50-token overlap
+- Output: ~50 document chunks
 
-2. **Embedding & Retrieval**
-   - Sentence-transformers (all-mpnet-base-v2)
-   - Semantic similarity search
-   - Top-k retrieval (k=3)
+**Embeddings**
+- Model: sentence-transformers/all-mpnet-base-v2
+- Dimensions: 768
+- Storage: In-memory (pickle)
 
-3. **Generation (Multi-Model)**
-   - Provider: Claude, Gemini, or OpenAI
-   - Context-grounded answer generation
-   - Consistent interface across all providers
+**Retrieval**
+- Method: Cosine similarity search
+- Top-K: 3 most relevant chunks
+- Speed: ~10ms for 50 chunks
 
-4. **Evaluation**
-   - Auto-generated questions: Scale testing
-   - Golden dataset: Quality assessment
-   - Metrics: Similarity, Relevance, Coherence, Groundedness
+**Generation**
+- Claude 3.5 Sonnet, Haiku, Opus
+- Gemini 2.0 Flash, 1.5 Pro
+- GPT-4o, GPT-4 Turbo, GPT-3.5
 
-## 🔐 Getting API Keys
+## Use Cases
 
-### Claude (Anthropic)
-- Visit: https://console.anthropic.com/
-- Create API Key
+This basic version is ideal for:
+
+- **Learning RAG fundamentals** - Understand each component
+- **Experimentation** - Easy to modify and extend
+- **Base for custom systems** - Add hybrid search, re-ranking, etc.
+- **Teaching** - Clear, understandable code
+- **Prototyping** - Quick iterations
+
+## Getting API Keys
+
+**Claude (Anthropic)** - Recommended
+- Visit [console.anthropic.com](https://console.anthropic.com/)
 - Free tier available
 
-### Google Gemini
-- Visit: https://aistudio.google.com/
-- Get API Key
-- Free tier available
+**Gemini (Google)**
+- Visit [aistudio.google.com](https://aistudio.google.com/)
+- Generous free tier
 
-### OpenAI
-- Visit: https://platform.openai.com/
-- Create API Key
+**OpenAI**
+- Visit [platform.openai.com](https://platform.openai.com/)
 - Requires payment setup
 
-## 📖 Usage Examples
+## Extending This Project
 
-### Example 1: Ask with Claude
-```
-1. Open the app
-2. Select "Claude" in sidebar
-3. Enter Anthropic API key
-4. Ask: "Why did Steve Jobs implement functional organization?"
-5. Get instant answer grounded in source document
-```
+Common enhancements to try:
 
-### Example 2: Compare Models
-```
-1. Ask same question with Claude
-2. Switch to Gemini
-3. Ask same question
-4. Compare answers!
-```
+**Hybrid Search**
+- Add BM25 for keyword matching
+- Combine with semantic search
 
-## 📊 Dashboard Pages
+**Re-ranking**
+- Add cross-encoder re-ranking
+- Improve top-K selection
 
-- **💬 Chatbot**: Real-time query interface
-- **📈 Overview**: Key metrics and findings
-- **🔍 Retrieval**: Performance analysis
-- **💎 Generation**: Quality metrics
-- **📋 Analysis**: System comparison
-- **📑 Report**: Comprehensive case study
-- **ℹ️ About**: Project details
+**Different Embeddings**
+- Try OpenAI embeddings
+- Test domain-specific models
 
-## 🎓 Key Metrics
+**Persistent Storage**
+- Migrate to ChromaDB
+- Add to Pinecone
 
-- **Retrieval**: Accuracy@3, Mean Reciprocal Rank
-- **Generation**: 
-  - Similarity: Semantic alignment (0-1)
-  - Relevance: Answer quality (1-5)
-  - Coherence: Structure clarity (1-5)
-  - Groundedness: Source grounding (1-5)
+**Advanced Retrieval**
+- Implement MMR (Maximum Marginal Relevance)
+- Add metadata filtering
 
-## 🔬 Evaluation Approach
+## Limitations
 
-**Dual-Track:**
-- Auto-generated: 249 diverse questions for scale
-- Manual golden: 15 expert-curated queries for quality
+- Scales to ~10K chunks (RAM constraint)
+- No persistence between sessions
+- Single document only
+- Not production-ready
 
-**Complexity Levels:**
-- Basic: Simple factual questions
-- Intermediate: Multi-step reasoning
-- Advanced: Complex analysis
+For production deployment, see [rag-evaluated](https://github.com/sushiva/rag-evaluated) or consider:
+- LangChain framework
+- Pinecone/Weaviate vector database
+- Proper evaluation framework
 
-## 🚀 Deployment
+## Performance
 
-### Local Development
-```bash
-streamlit run app.py
-```
+| Operation | Time | Notes |
+|-----------|------|-------|
+| Query embedding | ~50ms | CPU-based |
+| Similarity search | ~10ms | 50 vectors |
+| LLM generation | 2-5s | Provider dependent |
+| Total response | 3-6s | End-to-end |
 
-### Streamlit Cloud (Free)
-1. Push to GitHub
-2. Go to https://streamlit.io/cloud
-3. Connect repo
-4. Deploy!
+## Related Projects
 
-## 📝 Citations
+- [rag-evaluated](https://github.com/sushiva/rag-evaluated) - Full evaluation framework with metrics
+- [rag-casestudy-v3](https://github.com/sushiva/rag-casestudy-v3) - Production version with LangChain + Pinecone
 
-- Case Study: HBR - How Apple Is Organized For Innovation
-- Embedding Model: Sentence-Transformers (all-mpnet-base-v2)
-- LLM Providers: Anthropic, Google, OpenAI
+## License
 
-## 📄 License
+MIT License - free to use for learning and commercial projects.
 
-MIT License - Feel free to use for educational and commercial purposes
+## Author
 
-## 👤 Author
+**Sudhir Shivaram** - Machine Learning Engineer
 
-Shiva - ML/Data Science Portfolio Project
+- Portfolio: [sushiva.github.io](https://sushiva.github.io)
+- Blog: [Technical Articles](https://sushiva.github.io/sudhir-tech-blog)
+- GitHub: [@sushiva](https://github.com/sushiva)
+
+## Acknowledgments
+
+- HBR Case Study: "How Apple Is Organized For Innovation"
+- Sentence Transformers library
+- Streamlit framework
 
 ---
 
-**⭐ If you find this project useful, please star it on GitHub!**
-
-
-## 📊 Evaluation Results
-
-This system achieved:
-- **77.9% retrieval accuracy** (tested on 249 questions)
-- **0.787 semantic similarity** (15 expert queries)
-
-*For the full evaluation framework with detailed metrics, see: [rag-evaluated](https://github.com/sushiva/rag-evaluated)*
-
-This basic version focuses on core RAG functionality for easier understanding and experimentation.
+If this helped you understand RAG systems, please star the repo!
