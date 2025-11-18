@@ -1,9 +1,10 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
 *.so
 .Python
+
+# Virtual Environment
 env/
 venv/
 ENV/
@@ -12,16 +13,30 @@ ENV/
 .vscode/
 .idea/
 *.swp
-*.swo
 
 # OS
 .DS_Store
-Thumbs.db
 
-# Project specific
+# Streamlit
 .streamlit/
 *.log
 
-# API Keys (important!)
+# Environment
 .env
 secrets.toml
+
+# Testing
+.pytest_cache/
+.coverage
+
+# Temporary
+*.tmp
+*.bak
+*_backup.py
+*_old.py
+
+# Archive (local only)
+_archive/
+
+# Archived files (not committed)
+_archive/
