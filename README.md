@@ -200,3 +200,13 @@ Shiva - ML/Data Science Portfolio Project
 
 **⭐ If you find this project useful, please star it on GitHub!**
 
+
+## 📊 Evaluation Results
+
+This system achieved:
+- **77.9% retrieval accuracy** (tested on 249 questions)
+- **0.787 semantic similarity** (15 expert queries)
+
+*For the full evaluation framework with detailed metrics, see: [rag-evaluated](https://github.com/sushiva/rag-evaluated)*
+
+This basic version focuses on core RAG functionality for easier understanding and experimentation.
